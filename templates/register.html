@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2 style="text-align: center; margin-bottom: 1.5rem;">User Registration</h2>
+    <form action="{{ url_for('register') }}" method="POST">
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input type="text" id="full_name" name="full_name" class="form-control" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+            <label for="user_id">User ID (Roll No / Employee ID)</label>
+            <input type="text" id="user_id" name="user_id" class="form-control" required placeholder="Choose a unique ID">
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="Enter your email">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required placeholder="Create a password">
+        </div>
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" class="form-control" required placeholder="Re-enter password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Register Account</button>
+    </form>
+    <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+        Already have an account? <a href="{{ url_for('user_login') }}" style="color: var(--primary-color); text-decoration: none;">Login here</a>
+    </p>
+</div>
+{% endblock %}

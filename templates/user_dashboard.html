@@ -1,0 +1,56 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="card" style="margin-bottom: 2rem;">
+    <h2>Welcome to User Dashboard</h2>
+    <p style="color: var(--text-muted);">Hello, {{ user_name }} (ID: {{ user_id }}). Here you can submit a new complaint to the administration.</p>
+</div>
+
+<div class="form-container" style="max-width: 800px;">
+    <h3 style="margin-bottom: 1.5rem; border-bottom: 1px solid var(--card-border); padding-bottom: 0.5rem;">Submit New Complaint</h3>
+    <form action="{{ url_for('submit_complaint') }}" method="POST" enctype="multipart/form-data">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+                <label for="user_name">User Name</label>
+                <input type="text" id="user_name" class="form-control" value="{{ user_name }}" readonly style="opacity: 0.7; cursor: not-allowed;">
+            </div>
+            <div class="form-group">
+                <label for="user_id">User ID</label>
+                <input type="text" id="user_id" class="form-control" value="{{ user_id }}" readonly style="opacity: 0.7; cursor: not-allowed;">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="problem_type">Problem Type</label>
+            <select id="problem_type" name="problem_type" class="form-control" required>
+                <option value="" disabled selected>Select the type of problem</option>
+                <option value="Water Problem">Water Problem</option>
+                <option value="Electricity Problem">Electricity Problem</option>
+                <option value="Hostel Problem">Hostel Problem</option>
+                <option value="Internet Problem">Internet Problem</option>
+                <option value="Classroom Problem">Classroom Problem</option>
+                <option value="Transport Problem">Transport Problem</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="complaint_title">Complaint Title</label>
+            <input type="text" id="complaint_title" name="complaint_title" class="form-control" required placeholder="Brief title of the issue">
+        </div>
+
+        <div class="form-group">
+            <label for="complaint_description">Complaint Description</label>
+            <textarea id="complaint_description" name="complaint_description" class="form-control" required placeholder="Describe the problem in detail..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="attachment">Upload Screenshot/Image (Optional)</label>
+            <input type="file" id="attachment" name="attachment" class="form-control" accept=".jpg, .jpeg, .png" style="padding: 0.5rem;">
+            <small style="color: var(--text-muted); display: block; margin-top: 0.3rem;">Allowed formats: JPG, JPEG, PNG</small>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Submit Complaint</button>
+    </form>
+</div>
+{% endblock %}

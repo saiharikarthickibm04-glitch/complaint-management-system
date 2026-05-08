@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Admin Dashboard</h2>
+    <div class="badge badge-pending" style="padding: 0.5rem 1rem; font-size: 1rem;">Admin Panel</div>
+</div>
+
+<div class="card" style="padding: 1.5rem; overflow: hidden;">
+    <h3 style="margin-bottom: 1.5rem;">All Complaints</h3>
+    
+    {% if complaints %}
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User Details</th>
+                    <th>Problem Type</th>
+                    <th>Complaint details</th>
+                    <th>Attachment</th>
+                    <th>Status</th>
+                    <th>Date & Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in complaints %}
+                <tr>
+                    <td>#{{ row.id }}</td>
+                    <td>
+                        <strong>{{ row.user_name }}</strong><br>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">ID: {{ row.user_id }}</span><br>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">{{ row.email }}</span>
+                    </td>
+                    <td><span class="badge" style="background: rgba(255,255,255,0.1);">{{ row.problem_type }}</span></td>
+                    <td>
+                        <strong>{{ row.complaint_title }}</strong><br>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 200px;">{{ row.complaint_description }}</p>
+                    </td>
+                    <td>
+                        {% if row.attachment %}
+                            <a href="{{ url_for('static', filename='uploads/' + row.attachment) }}" target="_blank" style="color: #60a5fa; font-size: 0.85rem; text-decoration: none;">View File</a>
+                        {% else %}
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">No File</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.status == 'Pending' %}
+                            <span class="badge badge-pending">Pending</span>
+                        {% elif row.status == 'In Progress' %}
+                            <span class="badge badge-progress">In Progress</span>
+                        {% else %}
+                            <span class="badge badge-resolved">Resolved</span>
+                        {% endif %}
+                    </td>
+                    <td style="font-size: 0.85rem;">{{ row.created_at }}</td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+                            <!-- Update Status Form -->
+                            <form action="{{ url_for('update_status', id=row.id) }}" method="POST" style="display: flex; gap: 0.2rem;">
+                                <select name="status" class="form-control" style="padding: 0.3rem; font-size: 0.8rem; background: rgba(0,0,0,0.5);" onchange="this.form.submit()">
+                                    <option value="Pending" {% if row.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="In Progress" {% if row.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="Resolved" {% if row.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                </select>
+                            </form>
+                            <!-- Delete Form -->
+                            <form action="{{ url_for('delete_complaint', id=row.id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this complaint?');">
+                                <button type="submit" class="btn btn-danger btn-small" style="width: 100%;">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endendfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p style="text-align: center; color: var(--text-muted); padding: 2rem;">No complaints registered yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

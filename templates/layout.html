@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Complaint Management System</title>
+    <!-- Use Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="{{ url_for('home') }}">ComplaintMgr</a>
+        </div>
+        <div class="nav-links">
+            {% if session.get('user_id') %}
+                <span class="nav-text">Welcome, {{ session.get('user_name') }}</span>
+                <a href="{{ url_for('user_dashboard') }}" class="btn-nav">Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="btn-nav btn-danger">Logout</a>
+            {% elif session.get('admin_id') %}
+                <span class="nav-text">Admin Panel</span>
+                <a href="{{ url_for('admin_dashboard') }}" class="btn-nav">Dashboard</a>
+                <a href="{{ url_for('logout') }}" class="btn-nav btn-danger">Logout</a>
+            {% else %}
+                <a href="{{ url_for('home') }}" class="btn-nav">Home</a>
+                <a href="{{ url_for('register') }}" class="btn-nav">Register</a>
+                <a href="{{ url_for('user_login') }}" class="btn-nav btn-primary">User Login</a>
+                <a href="{{ url_for('admin_login') }}" class="btn-nav btn-secondary">Admin Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Flash messages display -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Advanced Complaint Management System. Mini Project Submission.</p>
+    </footer>
+</body>
+</html>
